@@ -20,5 +20,10 @@ jobs:
 
       - name: Compile and run ALU testbench
         run: |
-          iverilog -g2012 -o sim.vvp src/alu.v tb/tb_alu.v
-          vvp sim.vvp
+          iverilog -g2012 -o sim_alu.vvp src/alu.v tb/tb_alu.v
+          vvp sim_alu.vvp
+
+      - name: Compile and run RegFile testbench
+        run: |
+          iverilog -g2012 -o sim_regfile.vvp src/regfile.v tb/tb_regfile.v
+          vvp sim_regfile.vvp
