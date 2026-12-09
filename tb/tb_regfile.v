@@ -28,25 +28,26 @@ module tb_regfile;
 
     initial begin
         we = 0; rs1_addr = 0; rs2_addr = 0; rd_addr = 0; wd = 0;
-        #10;
+        #12;
 
-        // Write 0x12345678 into x1
-        @(negedge clk);
+        // Write 0x12345678 into x1 on posedge clk
         we = 1; rd_addr = 5'd1; wd = 32'h1234_5678;
         @(posedge clk);
-        #1;
+        #2;
+        we = 0;
         rs1_addr = 5'd1;
+        #2;
         if (rs1_data !== 32'h1234_5678) $fatal(1, "Write/Read x1 failed");
 
         // Attempt to write non-zero into x0 (must stay 0)
-        @(negedge clk);
         we = 1; rd_addr = 5'd0; wd = 32'hFFFF_FFFF;
         @(posedge clk);
-        #1;
+        #2;
+        we = 0;
         rs2_addr = 5'd0;
+        #2;
         if (rs2_data !== 32'd0) $fatal(1, "x0 modified");
 
-        we = 0;
         $display("ALL REGFILE TESTS PASSED");
         $finish;
     end
